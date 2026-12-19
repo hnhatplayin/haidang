@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Ngọn hải đăng của những lời tạm biệt</title>
-<meta name="claude:search" content="Game phiêu lưu cốt truyện pixel art trên trình duyệt, gồm hai chương. Bạn vào vai An, người giữ đèn trẻ tuổi, đi qua bến cảng, tiệm trà, xưởng tàu và vách đá trong đêm sương để tìm lõi sáng và thắp lại ngọn hải đăng. Đi bộ, nói chuyện, nhặt đồ, chọn lựa chọn; có hai kết thúc. Chơi bằng bàn phím hoặc nút cảm ứng.">
+<meta name="claude:search" content="Game phiêu lưu cốt truyện pixel art trên trình duyệt, gồm ba chương. Bạn vào vai An, người giữ đèn trẻ tuổi, đi qua bến cảng, tiệm trà, xưởng tàu và vách đá trong đêm sương để tìm lõi sáng và thắp lại ngọn hải đăng. Đi bộ, nói chuyện, nhặt đồ, chọn lựa chọn; có hai kết thúc. Chơi bằng bàn phím hoặc nút cảm ứng.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
 <style>
@@ -26,13 +26,13 @@ button:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
 @keyframes bl{50%{opacity:0}}
 #opts button{display:block;width:100%;text-align:left;margin-top:1.2cqw;font-size:5cqw;padding:1cqw 2cqw;border-width:.6cqw;box-shadow:none}
 #opts button.sel{background:var(--lamp);color:var(--ink);border-color:#ffe3a6}
-.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw;text-align:center;padding:5cqw;background:rgba(6,10,23,.9)}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;gap:1.6cqw;text-align:center;padding:3cqw;background:rgba(6,10,23,.9)}
 #title{background:var(--bg)}
-#tcv{width:50cqw;image-rendering:pixelated;aspect-ratio:4/3}
-.ov h1,.ov h2{margin:0;font-weight:400;font-size:8.4cqw;line-height:1;text-shadow:.6cqw .6cqw 0 var(--ink);text-wrap:balance}
+#tcv{width:22cqw;image-rendering:pixelated;aspect-ratio:4/3}
+.ov h1,.ov h2{margin:0;font-weight:400;font-size:7.4cqw;line-height:1;text-shadow:.6cqw .6cqw 0 var(--ink);text-wrap:balance}
 .ov h2{color:var(--lamp)}
-.ov p{margin:0;color:var(--mute);font-size:4.6cqw;max-width:82cqw}
-.ov button{font-size:5.2cqw;min-width:30cqw}
+.ov p{margin:0;color:var(--mute);font-size:4cqw;max-width:82cqw}
+.ov button{font-size:4.8cqw;min-width:28cqw;padding:3px 12px}
 #chs{display:flex;flex-direction:column;gap:1.6cqw;align-items:center}
 #chs .r{display:flex;gap:1.6cqw;align-items:center;flex-wrap:wrap;justify-content:center}
 .ov .main{background:var(--lamp);color:var(--ink);border-color:#ffe3a6}
@@ -53,8 +53,7 @@ button:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
     <div id="title" class="ov">
       <canvas id="tcv" width="96" height="72" aria-hidden="true"></canvas>
       <h1>Ngọn hải đăng của những lời tạm biệt</h1>
-      <p>Một đêm sương ở thị trấn Lệ Thủy. Ngọn đèn đã tắt, và có người chưa kịp nói lời chia tay.</p>
-      <div id="chs"></div>
+            <div id="chs"></div>
     </div>
     <div id="end" class="ov" hidden>
       <h2 id="eT"></h2><p id="eP"></p><p id="eN"></p>
@@ -78,7 +77,8 @@ const DIR=[[0,-1],[1,0],[0,1],[-1,0]];
 
 /* ---------- Vật phẩm ---------- */
 const ITEMS={den:'Đèn bão nhỏ',chia:'Chìa khóa đồng',nhatky:'Mảnh nhật ký ướt',thuytinh:'Mảnh thủy tinh xanh',loi:'Lõi Sáng Thạch Anh',vong:'Vòng dây thừng bện',bua:'Lá bùa giấy cũ',
- the:'Thẻ đồng bến cảng',banSao:'Bản sao nhật ký tàu',ongnhom:'Ống nhòm đồng',phao:'Phao tín hiệu cổ',voso:'Vỏ sò khắc chữ',nhan:'Nhãn đồng lưu niệm'};
+ the:'Thẻ đồng bến cảng',banSao:'Bản sao nhật ký tàu',ongnhom:'Ống nhòm đồng',phao:'Phao tín hiệu cổ',voso:'Vỏ sò khắc chữ',nhan:'Nhãn đồng lưu niệm',
+ la:'Chiếc lá bàng ép',cuon:'Cuộn bản vẽ anh Linh',moc:'Móc đồng giữ đèn',voso2:'Vỏ sò khắc hoa',so:'Sổ trực đèn mới',hop:'Hộp thư tri ân'};
 const ICO={
 den:["...tt...","..tttt..",".tyyyyt.",".tyooyt.",".tyooyt.",".tyyyyt.","..tttt..","..t..t.."],
 chia:["..tttt..",".tt..tt.",".t....t.",".tt..tt.","..tttt..","...tt...","...ttt..","...tt.t."],
@@ -92,15 +92,21 @@ banSao:[".wwwwww.",".wbbbbw.",".wwwwww.",".wbbbbw.",".wwwwww.",".wbbbbw.",".wwww
 ongnhom:["........","..tt.tt.",".tgg.ggt",".tgg.ggt",".ttt.ttt","..tt.tt.","........","........"],
 phao:["...rr...","..rrrr..","..wwww..","..rrrr..",".rrrrrr.",".wwwwww.",".rrrrrr.","..rrrr.."],
 voso:["...ww...","..wwww..",".wgwgww.",".wwgwgw.","wgwgwgww",".wwwwww.","..wwww..","........"],
-nhan:["..tttt..",".tyyyyt.",".ty..yt.",".tyyyyt.",".tttttt.","...tt...","........","........"]};
+nhan:["..tttt..",".tyyyyt.",".ty..yt.",".tyyyyt.",".tttttt.","...tt...","........","........"],
+la:["........","...oo...","..ooyo..",".ooyooo.","ooyooooo",".ooyooo.","..oyoo..","...t...."],
+cuon:["........",".wwwwww.","wggggggw","wwwwwwww","wggggggw",".wwwwww.","........","........"],
+moc:["..tttt..",".tt..tt.",".t....t.","....tt..","...tt...","..tt....","..tt....",".tttt..."],
+voso2:["...rr...","..wwww..",".wrwrww.",".wwrwrw.","wrwrwrww",".wwwwww.","..wwww..","........"],
+so:[".bbbbbb.",".bwwwwb.",".bwggwb.",".bwwwwb.",".bwggwb.",".bwwwwb.",".bbbbbb.","........"],
+hop:["..tttt..",".tttttt.","tyyyyyyt","tyrrrryt","tyyyyyyt","tttttttt","...tt...","...tt..."]};
 const IPAL={t:'#d9a441',n:'#8d6a3a',y:'#ffe08a',o:'#ff9f1c',w:'#f4f7ff',g:'#8aa0c8',b:'#5ec8e5',r:'#e2617a'};
 const ICONS={},ICOURL={};
 for(const k in ICO){const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');
   ICO[k].forEach((r,y)=>[...r].forEach((ch,i)=>{if(IPAL[ch]){x.fillStyle=IPAL[ch];x.fillRect(i,y,1,1)}}));ICONS[k]=c;ICOURL[k]=c.toDataURL()}
 
 /* ---------- Trạng thái ---------- */
-let S=null,started=false,CH=1,SAIL=0;const SAVEK=()=>CH===2?'ngon-hai-dang-c2':SAVE;
-const fresh=ch=>ch===2?{ch:2,map:'port',x:2,y:7,face:1,inv:[],fl:{}}:{ch:1,map:'port',x:2,y:6,face:1,inv:[],fl:{}};
+let S=null,started=false,CH=1,SAIL=0;const ckey=ch=>ch===1?SAVE:'ngon-hai-dang-c'+ch;const SAVEK=()=>ckey(CH);
+const fresh=ch=>ch>=2?{ch,map:'port',x:2,y:7,face:1,inv:[],fl:{}}:{ch:1,map:'port',x:2,y:6,face:1,inv:[],fl:{}};
 const has=k=>!!S&&S.inv.includes(k);
 const flag=(k,v)=>{if(v!==undefined){S.fl[k]=v;save()}return S&&S.fl[k]};
 const P={x:2,y:6,fx:2,fy:6,face:1,moving:false,t:0,alt:0,px:0,py:0};
@@ -109,7 +115,7 @@ const D={open:false,mode:'',lines:[],i:0,shown:0,res:null,opts:[],sel:0};
 const L={on:false,kind:0,t0:0};
 const F={a:0,from:0,to:0,t:0,res:null};
 function save(){if(!started||!S||ending)return;try{localStorage.setItem(SAVEK(),JSON.stringify({ch:CH,map:S.map,x:P.x,y:P.y,face:P.face,inv:S.inv,fl:S.fl}))}catch(e){}}
-function loadSave(ch){try{const s=JSON.parse(localStorage.getItem(ch===2?'ngon-hai-dang-c2':SAVE));return s&&(ch===2?MAPS2:MAPS1)[s.map]?s:null}catch(e){return null}}
+function loadSave(ch){try{const s=JSON.parse(localStorage.getItem(ckey(ch)));return s&&[0,MAPS1,MAPS2,MAPS3][ch][s.map]?s:null}catch(e){return null}}
 
 /* ---------- Âm thanh ---------- */
 let AC=null;
@@ -128,7 +134,7 @@ function setSnd(){$('#bSnd').textContent=mute?'Âm thanh: tắt':'Âm thanh: b�
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,2200)}
 function hud(){const h=$('#hud');h.textContent='';S.inv.forEach(k=>{const i=new Image();i.src=ICOURL[k];i.alt=ITEMS[k];i.title=ITEMS[k];i.onclick=()=>toast(ITEMS[k]);h.append(i)})}
 function give(k){if(has(k))return;S.inv.push(k);hud();toast('Nhặt được: '+ITEMS[k]);sfx.pick();save();updateGoal()}
-const CLR={'An':'#ffd36b','Bà Tư':'#7fe0d3','Minh':'#ff9a9a','Bóng Linh':'#9ad9ff','Thuyền trưởng Khải':'#ffb36b','Bé Na':'#ffb3d9'};
+const CLR={'An':'#ffd36b','Bà Tư':'#7fe0d3','Minh':'#ff9a9a','Bóng Linh':'#9ad9ff','Thuyền trưởng Khải':'#ffb36b','Bé Na':'#ffb3d9','Cô Lan':'#e8c9a0'};
 function showLine(){const [w,t]=D.lines[D.i];D.cur=t;D.shown=0;$('#who').hidden=!w;$('#who').textContent=w||'';$('#who').style.background=CLR[w]||'#9fb0d6';
   $('#txt').textContent='';$('#txt').className=w?'':'nar';$('#txt').hidden=false;$('#opts').textContent='';$('#more').hidden=true}
 function say(lines){return new Promise(res=>{D.open=true;D.mode='say';D.lines=lines;D.i=0;D.res=res;$('#dlg').hidden=false;showLine()})}
@@ -156,7 +162,13 @@ THEMES.port2=day('port',{sea,g1:'#8e949c',g2:'#7a808a',w:'#5a6078',w2:'#454b62',
 THEMES.tea2=day('tea');THEMES.work2=day('work');
 THEMES.cliff2=day('cliff',{sea,f1:'#3f8a62',f2:'#57a878',w:'#7a8398',w2:'#5c6578',w3:'#9aa4ba'});
 THEMES.tower2=day('tower',{f1:'#8a94a8',f2:'#707a90'});
-THEMES.lamp2=day('lamp',{sea,f1:'#8aa0c8',f2:'#6f87b3'})}
+THEMES.lamp2=day('lamp',{sea,f1:'#8aa0c8',f2:'#6f87b3'});
+const sea3=['#3b7aa8','#6aa8c8'];
+THEMES.port3=day('port',{sea:sea3,g1:'#a39b82',g2:'#8a826a',f1:'#7a5430',w:'#5a6078',w2:'#454b62',w3:'#747c98',leaves:1});
+THEMES.tea3=day('tea');THEMES.work3=day('work');
+THEMES.cliff3=day('cliff',{sea:sea3,f1:'#8a8a45',f2:'#b3a257',w:'#7a8398',w2:'#5c6578',w3:'#9aa4ba',leaves:1});
+THEMES.tower3=day('tower',{f1:'#9a9484',f2:'#807a6c',leaves:1});
+THEMES.lamp3=day('lamp',{sea:['#3a5f8a','#e29b5a'],f1:'#9aa0b8',f2:'#7f86a2',dark:.1})}
 const R=a=>a;
 const MAPS1={
 port:{th:'port',rows:[
@@ -369,6 +381,145 @@ lamp:{th:'lamp2',rows:MAPS1.lamp.rows,exits:MAPS1.lamp.exits,ents:[
   {type:'npc',who:'batu',x:10,y:6,face:3,show:()=>!!flag('s7'),talk:()=>say([['Bà Tư','Cháu cứ chọn theo lòng mình.']])},
   {type:'npc',who:'minh',x:11,y:5,face:3,show:()=>!!flag('s7'),talk:()=>say([['Minh','Tớ đợi cậu quyết định.']])}]}
 };
+
+/* ===== Chương 3: Ánh sáng mùa thu trên bến cũ ===== */
+const naFol3=()=>!!flag('s1')&&!flag('fin');
+const NA3={port:'Lá bàng rơi như mưa vàng vậy!',tea:'Hương cốm thơm quá! Cua nhựa của cháu cũng muốn nếm thử.',work:'Mô hình thuyền đẹp quá! Cháu được sờ thử một cái thôi nhé?',cliff:'Chậu cúc vàng này do bà Tư trồng đấy.',tower:'Cô Lan nói ngọn đèn này nổi tiếng khắp vùng biển đấy!'};
+const talkNa3=k=>()=>say([['Bé Na',NA3[k]]]);
+const need4=()=>has('moc')&&has('voso2')&&has('so')&&has('hop');
+async function talkS1(){
+  await say([['Cô Lan','Chào An, tôi mang bản vẽ tàu cũ tới gửi lại.'],['Bà Tư','Thu này biển hiền quá, hợp để nghe chuyện cũ.'],['An','Cảm ơn cô Lan, cháu rất muốn xem nó.']]);
+  flag('s1',1);
+  await say([[null,'Bé Na chạy tới, ôm con cua nhựa và đi theo bạn.']]);
+  const c=await choose(['Theo Cô Lan vào Tiệm Trà Đêm Khuya','Ra Xưởng Đóng Tàu Cũ tìm Minh trước']);
+  await say([[null,c===0?'Tiệm Trà Đêm Khuya ở cửa phía nam bến cảng.':'Xưởng Đóng Tàu nằm phía nam Con Đường Vách Đá: đi về phía đông từ bến rồi rẽ xuống.']]);
+}
+async function talkLanPort(){
+  if(!flag('s1')){await talkS1();return}
+  if(!has('moc')){await say([['Cô Lan','Bảo tàng sẽ lưu giữ bản sao câu chuyện này. Cháu ghé xưởng gặp Minh trước nhé, anh ấy đang chuẩn bị đèn hiệu.']]);return}
+  if(!has('hop')){
+    await say([[null,'Bạn cùng Minh và Cô Lan kiểm tra chiếc thuyền gỗ nhỏ neo cạnh cầu.'],['Cô Lan','Bảo tàng sẽ lưu giữ bản sao câu chuyện này.'],['Minh','Tớ gắn xong móc đồng cho đèn hiệu rồi đấy.'],['An','Hôm nay, mình sẽ viết lời khép lại cuốn sổ.'],[null,'Cô Lan trao cho bạn một chiếc hộp thư tri ân bằng gỗ.']]);
+    give('hop');
+    await choose(['Lên Phòng Đèn Đỉnh Tháp hoàn tất ca trực']);
+    await say([[null,'Cửa tháp ở phía đông Con Đường Vách Đá. Hãy chắc là bạn đã có đủ kỷ vật.']]);
+    return}
+  await say([['Cô Lan','Cháu lên tháp đi, tôi chờ ở bến.']]);
+}
+async function talkMinhPort3(){await say([['Minh',has('hop')?'Thuyền sẵn sàng rồi. Lên tháp đi, tớ đợi.':'Cô Lan đang chờ cậu đấy. Nói chuyện với cô ấy đi.']])}
+async function talkLanTea(){
+  await say([['Cô Lan','Anh Linh từng vẽ khoang đèn cứu hộ cho tàu nhỏ.'],['Bé Na','Chú ấy vẽ đẹp như tranh cổ tích vậy!'],['An','Thì ra anh luôn nghĩ tới người đi sau.'],[null,'Cô Lan trao cho bạn cuộn bản vẽ anh Linh. Giấy đã ngả màu nhưng nét mực còn rõ.']]);
+  give('cuon');
+  const c=await choose(['Đem bản vẽ tới Xưởng Đóng Tàu Cũ','Lên Con Đường Vách Đá đọc lại sổ ghi chép']);
+  await say([[null,c===0?'Đi về phía đông từ bến, rồi rẽ xuống phía nam Con Đường Vách Đá.':'Con Đường Vách Đá ở phía đông bến cảng.']]);
+}
+async function talkMinh3(){
+  if(!has('cuon')){await say([['Minh','Tớ đang dựng mô hình thuyền gỗ nhưng thiếu bản vẽ. Nghe nói cô Lan ở bảo tàng mang bản vẽ của anh cậu tới.']]);return}
+  await say([[null,'Bạn trải cuộn bản vẽ anh Linh lên bàn, cùng Minh đối chiếu mô hình.'],['Minh','Nhờ bản vẽ này, tớ dựng xong mô hình thuyền nhỏ.'],['An','Cậu đã biến ký ức thành thứ có ích thật rồi.'],['Minh','Cầm móc đồng này, gắn vào đèn dự phòng nhé.']]);
+  give('moc');
+  const c=await choose(['Lên Con Đường Vách Đá gặp Bé Na','Xuống Chân Tháp Hải Đăng gặp Thuyền trưởng Khải']);
+  await say([[null,c===0?'Con Đường Vách Đá nằm phía trên xưởng.':'Chân Tháp Hải Đăng ở phía đông Con Đường Vách Đá.']]);
+}
+async function useBia3(){
+  if(has('voso2')){await say([[null,'Chiếc lá bàng ép nằm cạnh bia, bên chậu cúc vàng nở rộ.']]);return}
+  if(!flag('s1')){await say([[null,'Bia đá phủ nắng ấm. Có lẽ nên chào Cô Lan và Bà Tư ở bến trước.']]);return}
+  if(!has('la')){await say([[null,'Bia đá phủ nắng ấm cùng chậu cúc vàng. Một chiếc lá thu đặt ở đây hẳn sẽ đẹp.']]);return}
+  await say([[null,'Bạn đặt chiếc lá bàng ép cạnh bia đá, bên chậu cúc vàng.'],['Bé Na','Anh An, lớn lên cháu có được giữ đèn không?'],['An','Chỉ cần em thương biển, ai cũng giữ được.'],['Bé Na','Cháu nhặt vỏ sò này tặng anh làm kỷ niệm.']]);
+  give('voso2');
+}
+async function talkKhai3(){
+  if(has('so')){await say([['Thuyền trưởng Khải','Lên đèn đi An. Tôi lo phần tuần tra cuối thu.']]);return}
+  await say([['Thuyền trưởng Khải','Lệ Thủy giờ đủ người gánh vác rồi, An.'],['An','Cháu thấy lòng nhẹ hơn nhiều từ hôm bão tan.'],['Thuyền trưởng Khải','Cuốn sổ này ghi tên người kế nhiệm tiếp theo.']]);
+  give('so');
+  const c=await choose(['Sang Bến Cảng Sương Mù chuẩn bị nghi thức','Lên Phòng Đèn Đỉnh Tháp suy nghĩ thêm']);
+  await say([[null,c===0?'Bến cảng ở phía tây Con Đường Vách Đá.':'Cửa tháp ở ngay trên sân gạch, nhưng cần đủ kỷ vật mới lên được.']]);
+}
+async function useDoor3(){
+  if(!need4()){await say([[null,'Cửa tháp đã mở, nhưng bạn còn thiếu: '+['moc','voso2','so','hop'].filter(k=>!has(k)).map(k=>ITEMS[k]).join(', ')+'.']]);return}
+  flag('up',1);
+  await say([[null,'Bạn bước lên những bậc thang xoắn ốc, dẫn tới phòng đèn.']]);
+  await goto('lamp',7,10,0);
+}
+async function scene10(k){
+  await say([[null,'Bạn đứng bên khung kính đón gió thu và khép lại cuốn sổ ghi chép của chương 1.'],['An','Biển vẫn hát, và chúng ta đã sẵn sàng.'],['Minh','Đi thôi, đèn sáng rồi.'],['Bà Tư','Về nhà thôi, các con.']]);
+  await choose(['Xem hậu cảnh tổng kết hành trình']);
+  showEnd(k);
+}
+async function useLens3(){
+  if(flag('ending'))return;
+  await say([[null,'Bạn dùng móc đồng cố định đèn dự phòng rồi mở Sổ trực đèn mới.'],['Bà Tư','Ánh đèn hôm nay không còn mang nỗi buồn nữa.'],['Thuyền trưởng Khải','Dù chọn đường nào, thị trấn vẫn luôn cạnh em.'],['An','Đã đến lúc viết dòng cuối cho hành trình.']]);
+  const c=await choose(['Gửi Hộp thư tri ân ra khơi, khép lại trang sổ','Trao Sổ trực đèn mới và ngọn đèn cho thế hệ sau']);
+  if(c===0){
+    flag('ending',1);flag('fin',1);
+    await goto('port',9,9,0);
+    await say([[null,'Bạn cùng Thuyền trưởng Khải thả Hộp thư tri ân và Vỏ sò khắc hoa theo luồng nước.'],['An','Tạm biệt quá khứ, cảm ơn vì đã dẫn lối.'],['Cô Lan','Một cái kết trọn vẹn cho cả vùng biển.'],['Minh','Về thôi An, trà gừng đang đợi kìa.']]);
+    await choose(['Nhìn cánh buồm khuất sau ráng chiều']);
+    SAIL=performance.now();sfx.bell();
+    await wait(4200);
+    await goto('lamp',7,10,0);startBeam(3);
+    await scene10(1);
+  }else{
+    flag('ending',2);
+    await say([[null,'Bạn mở Sổ trực đèn mới, ghi tên Bé Na và Minh cùng phụ trách, rồi bật đèn chiều.'],['An','Từ nay, ngọn đèn thuộc về tất cả chúng ta.'],['Bé Na','Cháu sẽ không để đèn tắt thêm lần nào!'],['Bà Tư','Thật đẹp, một khởi đầu mới cho Lệ Thủy.']]);
+    await choose(['Cùng mọi người nhìn chùm sáng quét qua biển']);
+    startBeam(1);
+    await wait(3600);
+    await scene10(2);
+  }
+}
+const END3={1:['Chân Trời Không Còn Bóng Tối','An hoàn toàn khép lại nỗi đau cũ, bước ra khỏi vai trò người giữ quá khứ để sống tự do cùng thị trấn.','Kết thúc 1/2 của chương 3. Hết. Cảm ơn bạn đã cùng An đi hết hành trình!'],
+ 2:['Ngọn Lửa Truyền Tay','Hành trình của An hóa thành di sản sống. Ngọn hải đăng tiếp tục rực sáng qua bàn tay của Minh, Bé Na và cộng đồng Lệ Thủy.','Kết thúc 2/2 của chương 3. Hết. Cảm ơn bạn đã cùng An đi hết hành trình!']};
+function goal3(){
+  if(!flag('s1'))return 'Nhặt lá bàng ở cuối cầu gỗ (nếu chưa có), rồi chào Cô Lan và Bà Tư ở bến cảng.';
+  if(!has('cuon'))return 'Theo Cô Lan vào Tiệm Trà Đêm Khuya (cửa phía nam bến) để xem bản vẽ.';
+  if(!has('moc'))return 'Mang cuộn bản vẽ đến Minh ở Xưởng Đóng Tàu (từ Vách Đá rẽ xuống phía nam).';
+  if(!has('voso2'))return has('la')?'Đặt chiếc lá bàng cạnh bia đá ở Con Đường Vách Đá.':'Nhặt lá bàng ở cuối cầu gỗ, rồi đặt cạnh bia đá ở Vách Đá.';
+  if(!has('so'))return 'Gặp Thuyền trưởng Khải ở Chân Tháp Hải Đăng (phía đông Vách Đá).';
+  if(!has('hop'))return 'Về bến cảng gặp Cô Lan và Minh để chuẩn bị nghi thức.';
+  if(!flag('up'))return 'Lên Phòng Đèn qua cửa tháp ở Chân Tháp Hải Đăng.';
+  if(!flag('ending'))return 'Đến bàn kính giữa Phòng Đèn và đưa ra lựa chọn.';
+  return '';
+}
+const MAPS3={
+port:{th:'port3',rows:MAPS1.port.rows,exits:MAPS1.port.exits,ents:[
+  {type:'prop',art:'boat',x:9,y:3,w:3,h:2,talk:()=>say([[null,'Chiếc thuyền gỗ nhỏ đóng theo bản vẽ của anh Linh. Mũi thuyền còn thơm mùi sơn.']])},
+  {id:'la',type:'item',item:'la',x:13,y:5,show:()=>!has('la')},
+  {type:'npc',who:'lan',x:6,y:8,face:3,show:()=>!flag('s1')||has('cuon'),talk:talkLanPort},
+  {type:'npc',who:'batu',x:8,y:8,face:3,show:()=>!flag('s1'),talk:talkS1},
+  {type:'npc',who:'na',x:4,y:8,face:0,show:naFol3,talk:talkNa3('port')},
+  {type:'npc',who:'minh',x:13,y:8,face:3,show:()=>(has('moc')&&!flag('up'))||!!flag('fin'),talk:talkMinhPort3},
+  {type:'npc',who:'khai',x:11,y:8,face:3,show:()=>!!flag('fin'),talk:()=>say([['Thuyền trưởng Khải','Gió thuận rồi. Chiếc thuyền sẽ đi êm.']])},
+  {type:'prop',art:'crate',x:3,y:9},{type:'prop',art:'crate',x:14,y:7},{type:'prop',art:'barrel',x:2,y:8}]},
+tea:{th:'tea3',rows:MAPS1.tea.rows,exits:MAPS1.tea.exits,ents:[
+  {type:'prop',art:'counter',x:2,y:3,w:3,talk:()=>say([[null,'Quầy gỗ thoảng hương cốm mới và ấm trà nóng.']])},
+  {type:'npc',who:'batu',x:5,y:4,face:2,show:()=>!!flag('s1')&&!flag('up'),talk:()=>say([['Bà Tư','Hương cốm mới đấy, cháu thử đi.']])},
+  {type:'npc',who:'lan',x:6,y:5,face:2,show:()=>!!flag('s1')&&!has('cuon'),talk:talkLanTea},
+  {type:'npc',who:'na',x:8,y:5,face:2,show:naFol3,talk:talkNa3('tea')},
+  {type:'prop',art:'clock',x:11,y:2,talk:()=>say([['An','Đồng hồ gỗ vẫn chạy chậm, như để người ta nán lại lâu hơn.']])},
+  {type:'prop',art:'shelf',x:7,y:2,w:2,talk:()=>say([[null,'Những chiếc tách sứ sứt mẻ, mỗi chiếc một vết nứt riêng.']])},
+  {type:'prop',art:'table',x:3,y:7,w:2},
+  {type:'prop',art:'table',x:9,y:7,w:2,talk:()=>say([[null,'Sổ lưu bút của khách phương xa: ai cũng viết lời cảm ơn ngọn hải đăng.']])}]},
+cliff:{th:'cliff3',rows:MAPS1.cliff.rows,exits:MAPS1.cliff.exits,ents:[
+  {type:'prop',art:'bia3',x:8,y:4,talk:useBia3},
+  {type:'npc',who:'na',x:10,y:5,face:3,show:naFol3,talk:talkNa3('cliff')}]},
+work:{th:'work3',rows:MAPS1.work.rows,exits:MAPS1.work.exits,ents:[
+  {type:'npc',who:'minh',x:9,y:5,face:3,show:()=>!has('moc'),talk:talkMinh3},
+  {type:'npc',who:'na',x:11,y:6,face:2,show:naFol3,talk:talkNa3('work')},
+  {type:'prop',art:'bench',x:2,y:2,w:3,talk:()=>say([[null,'Dụng cụ sửa chữa nằm ngay ngắn trên bàn làm việc của Minh.']])},
+  {type:'prop',art:'blueprint',x:11,y:2,w:2,talk:()=>say([[null,'Bản vẽ mô hình thuyền gỗ đang hoàn thiện treo trên giá, nét chì còn mới.']])},
+  {type:'prop',art:'hull',x:4,y:7,w:4,h:2},
+  {type:'prop',art:'crate',x:13,y:8},{type:'prop',art:'crate',x:13,y:9}]},
+tower:{th:'tower3',rows:MAPS1.tower.rows,exits:MAPS1.tower.exits,ents:[
+  {type:'prop',art:'door',x:7,y:2,talk:useDoor3},
+  {type:'prop',art:'panel',x:3,y:3,talk:()=>say([[null,'Bảng ghi lịch trực đèn mới sơn lại viền trắng. Chưa có ai điền tên.']])},
+  {type:'npc',who:'khai',x:9,y:6,face:3,show:()=>!flag('up'),talk:talkKhai3},
+  {type:'npc',who:'na',x:6,y:7,face:0,show:naFol3,talk:talkNa3('tower')}]},
+lamp:{th:'lamp3',rows:MAPS1.lamp.rows,exits:MAPS1.lamp.exits,ents:[
+  {type:'prop',art:'lens',x:7,y:3,w:2,h:2,talk:useLens3},
+  {type:'npc',who:'batu',x:10,y:6,face:3,show:()=>!!flag('up'),talk:()=>say([['Bà Tư','Cháu cứ chọn theo lòng mình.']])},
+  {type:'npc',who:'minh',x:11,y:5,face:3,show:()=>!!flag('up'),talk:()=>say([['Minh','Tớ đợi cậu quyết định.']])},
+  {type:'npc',who:'khai',x:5,y:6,face:1,show:()=>!!flag('up'),talk:()=>say([['Thuyền trưởng Khải','Dù chọn đường nào, tôi cũng tôn trọng.']])},
+  {type:'npc',who:'na',x:9,y:7,face:0,show:()=>!!flag('up'),talk:()=>say([['Bé Na','Anh An, bật đèn đi! Cháu muốn xem chùm sáng.']])}]}
+};
 const M=()=>MAPS[S.map],TH=()=>THEMES[M().th];
 const ents=()=>M().ents.filter(e=>!e.show||e.show());
 const cover=(e,x,y)=>x>=e.x&&x<e.x+(e.w||1)&&y>=e.y&&y<e.y+(e.h||1);
@@ -464,11 +615,11 @@ async function useLens(){
 function startBeam(k){L.on=true;L.kind=k;L.t0=performance.now();k===1?sfx.bell():k===3?sfx.melody():sfx.low()}
 const END={1:['Bình Minh Trên Biển Cả','Ngọn hải đăng bừng sáng rực rỡ, dẫn dắt tàu thuyền vào bờ an toàn. An mỉm cười chào tạm biệt Bóng Linh và bắt đầu chương mới cùng dân làng.','Kết thúc 1/2. Hãy thử chọn ngược lại ở trước cửa tháp để xem kết thúc còn lại.'],
  2:['Ngọn Đèn Trong Sương Mù','Ngọn hải đăng chỉ phát ra ánh sáng yếu ớt giữa màn sương dày. An vẫn ở bên bóng hình của anh trai trên đỉnh tháp, trong khi thị trấn ngoài kia tiếp tục chờ đợi một tia sáng rõ ràng hơn.','Kết thúc 2/2. Hãy thử chọn ngược lại ở trước cửa tháp để xem kết thúc còn lại.']};
-function showEnd(k){ending=true;try{localStorage.removeItem(SAVEK())}catch(e){}const E=(CH===2?END2:END)[k];$('#eT').textContent=E[0];$('#eP').textContent=E[1];$('#eN').textContent=E[2];$('#bNext').hidden=!(CH===1&&k===1);$('#end').hidden=false;($('#bNext').hidden?$('#bAgain'):$('#bNext')).focus()}
+function showEnd(k){ending=true;try{localStorage.removeItem(SAVEK())}catch(e){}const E=(CH===3?END3:CH===2?END2:END)[k];$('#eT').textContent=E[0];$('#eP').textContent=E[1];$('#eN').textContent=E[2];$('#bNext').hidden=!((CH===1&&k===1)||CH===2);$('#bNext').textContent='Chơi chương '+(CH+1);$('#end').hidden=false;($('#bNext').hidden?$('#bAgain'):$('#bNext')).focus()}
 function updateGoal(){
   if(!S||ending){$('#goal').textContent='';return}
   let t;
-  if(CH===2){$('#goal').textContent='Mục tiêu: '+goal2();return}
+  if(CH>=2){$('#goal').textContent='Mục tiêu: '+(CH===3?goal3():goal2());return}
   if(!has('chia'))t=has('den')?'Nói chuyện với Bà Tư ở bến cảng.':'Nhặt đèn bão ở cuối cầu gỗ, rồi nói chuyện với Bà Tư.';
   else if(!has('nhatky'))t='Vào Tiệm Trà Đêm Khuya (cửa phía nam bến cảng) và mở tủ gỗ.';
   else if(!has('loi'))t='Tìm Minh ở Xưởng Đóng Tàu: đi theo Con Đường Vách Đá, rẽ xuống phía nam.';
@@ -561,7 +712,7 @@ const ART={
  panel(c,x,y){c.fillStyle='#2c3042';c.fillRect(x+2,y+2,12,13);c.fillStyle='#8c5a3a';c.fillRect(x+3,y+3,10,11);c.fillStyle='#b9743f';c.fillRect(x+4,y+4,3,2);c.fillRect(x+9,y+8,3,3);c.fillStyle='#4a2c19';c.fillRect(x+6,y+10,1,3);c.fillStyle='#e2617a';c.fillRect(x+10,y+4,2,2)},
  door(c,x,y){y-=16;c.fillStyle='#2c3042';c.fillRect(x+1,y+3,14,29);c.fillStyle='#4a2c19';c.fillRect(x+3,y+5,10,27);c.fillStyle='#6e4426';c.fillRect(x+4,y+6,8,26);c.fillStyle='#2c3042';c.fillRect(x+4,y+16,8,1);c.fillStyle='#d9a441';c.fillRect(x+10,y+20,2,2)},
  pedestal(c,x,y,t){c.fillStyle='#4b5368';c.fillRect(x+3,y+8,10,7);c.fillStyle='#8791a8';c.fillRect(x+2,y+6,12,3);if(flag('tuReady')){c.fillStyle='#d9a441';c.fillRect(x+6,y+3,4,3);c.fillStyle=Math.floor(t/140)%2?'#ffe08a':'#ff9f1c';c.fillRect(x+7,y+1,2,3)}},
- lens(c,x,y,t){const on=L.on||CH===2;c.fillStyle='#2c3042';c.fillRect(x+4,y+24,24,8);c.fillStyle='#8791a8';c.fillRect(x+6,y+22,20,3);
+ lens(c,x,y,t){const on=L.on||CH>=2;c.fillStyle='#2c3042';c.fillRect(x+4,y+24,24,8);c.fillStyle='#8791a8';c.fillRect(x+6,y+22,20,3);
    c.fillStyle=on?'#fff2b8':'#3f5f8c';c.fillRect(x+6,y+4,20,18);c.fillStyle=on?'#ffd36b':'#5f86bd';c.fillRect(x+9,y+7,14,12);
    c.fillStyle=on?'#ffffff':'#10182c';c.fillRect(x+13,y+10,6,6);c.fillStyle='#2c3042';c.fillRect(x+4,y+3,24,2);c.fillRect(x+4,y+21,24,2);c.fillRect(x+4,y+3,2,20);c.fillRect(x+26,y+3,2,20)}
 };
@@ -572,13 +723,21 @@ ART.ship=function(c,x,y,t){const dx=SAIL?Math.min(190,(t-SAIL)/22):0;x+=dx;
  c.fillStyle='rgba(255,255,255,.5)';c.fillRect(x-2,y+37,98,1)};
 ART.rail=function(c,x,y){c.fillStyle='#6a4929';c.fillRect(x,y+5,16,2);c.fillRect(x,y+10,16,2);c.fillRect(x+1,y+3,2,11);c.fillRect(x+13,y+3,2,11);c.fillStyle='#8a6038';c.fillRect(x,y+5,16,1)};
 ART.bia2=function(c,x,y,t,o){ART.bia(c,x,y,t,o);c.fillStyle='#f4f7ff';[[2,13],[5,15],[9,14],[12,15],[7,12]].forEach(([a,b])=>c.fillRect(x+a,y+b,2,2));c.fillStyle='#ffd36b';c.fillRect(x+6,y+14,1,1);c.fillRect(x+10,y+15,1,1)};
+ART.boat=function(c,x,y,t){const dx=SAIL?Math.min(230,(t-SAIL)/22):0;x+=dx;
+ c.fillStyle='#4a2c19';c.fillRect(x+22,y+3,2,19);
+ c.fillStyle='#f4f7ff';c.fillRect(x+25,y+5,3,13);c.fillRect(x+28,y+8,3,10);c.fillRect(x+31,y+12,3,6);
+ c.fillStyle='#e8d9b0';c.fillRect(x+25,y+16,9,2);c.fillStyle='#c43b3b';c.fillRect(x+16,y+3,6,3);
+ c.fillStyle='#a8693a';c.fillRect(x+2,y+20,42,3);c.fillStyle='#7a4c2b';c.fillRect(x+4,y+23,38,5);c.fillStyle='#4a2c19';c.fillRect(x+6,y+28,34,2);
+ c.fillStyle='rgba(255,255,255,.5)';c.fillRect(x,y+31,46,1)};
+ART.bia3=function(c,x,y,t,o){ART.bia(c,x,y,t,o);c.fillStyle='#6a4929';c.fillRect(x+1,y+12,4,4);c.fillRect(x+11,y+12,4,4);c.fillStyle='#e8c030';[[0,10],[2,9],[4,10],[10,10],[12,9],[14,10],[3,11],[12,11]].forEach(([a,b])=>c.fillRect(x+a,y+b,2,2));c.fillStyle='#3d7a4a';c.fillRect(x+2,y+11,1,1);c.fillRect(x+13,y+11,1,1)};
 const LOOK={
  an:{hair:'#3a2a1f',skin:'#f0c9a0',body:'#f2b632',pants:'#2b2f4a'},
  batu:{hair:'#e9edf5',skin:'#f0c9a0',body:'#6b5470',pants:'#3a2b3f',scarf:'#1f7a70',bun:1},
  minh:{hair:'#2a1f1a',skin:'#e9b98f',body:'#6a6f82',pants:'#2b2f4a',scarf:'#c43b3b',cap:'#2f3a5c'},
  linh:{hair:'#3a2a1f',skin:'#d8f0ff',body:'#e8f6ff',scarf:'#4f93d6',ghost:1},
  khai:{hair:'#7a7f8a',skin:'#c99a6c',body:'#d9a521',pants:'#2b2f4a',cap:'#2f3a5c',beard:1},
- na:{hair:'#4a3020',skin:'#f0c9a0',body:'#9ec7e8',pants:'#3b4a6b',pig:1,stripe:1,crab:1}
+ na:{hair:'#4a3020',skin:'#f0c9a0',body:'#9ec7e8',pants:'#3b4a6b',pig:1,stripe:1,crab:1},
+ lan:{hair:'#3a2a1f',skin:'#f0c9a0',body:'#c9b48a',pants:'#4a4a5a',bun:1,glasses:1,bag:1}
 };
 function drawChar(c,x,y,o,t){
   const f=o.face,L0=LOOK[o.who],mv=o.moving,al=o.alt;
@@ -597,9 +756,11 @@ function drawChar(c,x,y,o,t){
   if(L0.pig){c.fillStyle=L0.hair;c.fillRect(x+3,y+3,1,4);c.fillRect(x+12,y+3,1,4)}
   if(L0.stripe){c.fillStyle='rgba(255,255,255,.5)';c.fillRect(x+4,y+9,8,1);c.fillRect(x+4,y+11,8,1)}
   if(L0.crab){c.fillStyle='#e2617a';c.fillRect(x+12,y+11,3,2)}
+  if(L0.bag){c.fillStyle='#7a4c2b';c.fillRect(f===3?x+12:x+2,y+9,3,4)}
   if(L0.beard){c.fillStyle=L0.hair;if(f===2)c.fillRect(x+5,y+6,6,2);else if(f===1)c.fillRect(x+8,y+6,3,2);else if(f===3)c.fillRect(x+5,y+6,3,2)}
   c.fillStyle='#1a1a2e';
   if(f===2){c.fillRect(x+6,y+5,1,2);c.fillRect(x+9,y+5,1,2)}else if(f===1)c.fillRect(x+10,y+5,1,2);else if(f===3)c.fillRect(x+5,y+5,1,2);
+  if(L0.glasses){c.fillStyle='#8aa0c8';if(f===2){c.fillRect(x+5,y+4,3,1);c.fillRect(x+9,y+4,3,1)}else if(f===1)c.fillRect(x+9,y+4,3,1);else if(f===3)c.fillRect(x+4,y+4,3,1)}
   if(o.who==='an'&&has('den')){const lx=f===3?x+1:f===1?x+13:f===2?x+13:x+2;c.fillStyle='#d9a441';c.fillRect(lx,y+9,3,4);c.fillStyle='#ffe08a';c.fillRect(lx+1,y+10,1,2)}
   c.restore();
 }
@@ -618,6 +779,7 @@ function render(now){
   draws.push([P.moving?P.y:P.y,()=>drawChar(c,Math.round(P.px),Math.round(P.py),{who:'an',face:P.face,moving:P.moving,alt:P.alt},now)]);
   draws.sort((a,b)=>a[0]-b[0]).forEach(d=>d[1]());
   if(th.fog){c.fillStyle='rgba(205,220,245,.075)';for(let i=0;i<7;i++){const w=70+i*9,x=((now/60*(.4+i*.11)+i*77)%(256+w*2))-w,y=(i*29)%170;c.fillRect(x,y,w,8);c.fillRect(x+10,y-3,w-24,3);c.fillRect(x+6,y+8,w-18,3)}}
+  if(th.leaves){for(let i=0;i<10;i++){const lx=((now/40*(.6+i*.07)+i*53)%280)-12,ly=((now/55*(.5+i*.05)+i*37)%210)-10;c.fillStyle=i%3?'#e0902f':'#d9c14a';c.fillRect(lx,ly,2,2);c.fillRect(lx+1,ly+1,2,1)}}
   // bóng tối và ánh sáng
   let A=th.dark;if(L.on&&L.kind===1)A*=.35;
   dc.globalCompositeOperation='source-over';dc.clearRect(0,0,256,192);dc.fillStyle='rgba(5,9,26,'+A+')';dc.fillRect(0,0,256,192);dc.globalCompositeOperation='destination-out';
@@ -660,10 +822,14 @@ function frame(now){
 
 /* ---------- Khởi động ---------- */
 function begin(state,intro){
-  S=state;S.ch=S.ch||1;CH=S.ch;MAPS=CH===2?MAPS2:MAPS1;SAIL=0;started=true;ending=false;L.on=false;F.a=0;held=[];
+  S=state;S.ch=S.ch||1;CH=S.ch;MAPS=CH===3?MAPS3:CH===2?MAPS2:MAPS1;SAIL=0;started=true;ending=false;L.on=false;F.a=0;held=[];
   $('#title').hidden=true;$('#end').hidden=true;
   setMap(S.map,S.x,S.y,S.face);hud();updateGoal();
-  if(intro&&CH===2)run(async()=>{
+  if(intro&&CH===3)run(async()=>{
+    await say([[null,'Một mùa thu đã trôi qua kể từ ngày Lệ Thủy quyết định số phận chiếc phao tín hiệu. Ngọn hải đăng nay là điểm hẹn bình yên của cả vùng biển.'],[null,'Hôm nay, một vị khách từ bảo tàng hàng hải ghé thăm, mang theo bản vẽ đóng tàu cuối cùng của anh trai Linh.']]);
+    toast('Nhặt lá bàng ở cuối cầu gỗ phía đông');
+  });
+  else if(intro&&CH===2)run(async()=>{
     await say([[null,'Một tuần sau đêm bão, ngọn hải đăng Lệ Thủy đã sáng rực trở lại, và An đang học cách sống tiếp cùng dân làng.'],[null,'Sáng nay, tàu khảo sát cập bến, mang theo một chiếc phao tín hiệu cổ khắc tên con tàu cũ của anh trai Linh.']]);
     toast('Nhặt thẻ đồng ở cuối cầu gỗ phía đông');
   });
@@ -673,13 +839,13 @@ function begin(state,intro){
   });
 }
 function buildMenu(){const box=$('#chs');box.textContent='';
-  [[1,'Chương 1: Đêm bão'],[2,'Chương 2: Tiếng còi tàu']].forEach(([ch,name])=>{
+  [[1,'Chương 1: Đêm bão'],[2,'Chương 2: Tiếng còi tàu'],[3,'Chương 3: Ánh sáng mùa thu']].forEach(([ch,name])=>{
     const r=document.createElement('div');r.className='r';const b=document.createElement('button');b.className='main';b.textContent=name;
-    b.onclick=()=>{try{localStorage.removeItem(ch===2?'ngon-hai-dang-c2':SAVE)}catch(e){}begin(fresh(ch),true)};r.append(b);
+    b.onclick=()=>{try{localStorage.removeItem(ckey(ch))}catch(e){}begin(fresh(ch),true)};r.append(b);
     const sv=loadSave(ch);if(sv){const c=document.createElement('button');c.textContent='Tiếp tục';c.onclick=()=>begin({ch,map:sv.map,x:sv.x,y:sv.y,face:sv.face,inv:sv.inv||[],fl:sv.fl||{}},false);r.append(c)}
     box.append(r)})}
 $('#bAgain').onclick=()=>{$('#end').hidden=true;try{localStorage.removeItem(SAVEK())}catch(e){}begin(fresh(CH),true)};
-$('#bNext').onclick=()=>{$('#end').hidden=true;begin(fresh(2),true)};
+$('#bNext').onclick=()=>{$('#end').hidden=true;begin(fresh(CH+1),true)};
 $('#bBack').onclick=()=>{ending=false;$('#end').hidden=true;buildMenu();$('#title').hidden=false};
 $('#bMenu').onclick=e=>{e.currentTarget.blur();if(lock())return;save();buildMenu();$('#title').hidden=false};
 $('#bSnd').onclick=e=>{mute=!mute;setSnd();e.currentTarget.blur()};
